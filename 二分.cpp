@@ -145,3 +145,40 @@ int main(){
 	cout<<l<<endl;
 	return 0;
 }
+
+
+
+//割树，n棵树排成一排，m为所需要的木材高度，输入n，m，输入每棵树高度，输出获得m的锯片的最高高度。
+https://www.luogu.com.cn/problem/P1873
+
+#include<bits/stdc++.h>
+using namespace std;
+const long long  N=1000010;
+long long n,m,h[N];
+bool check(long long limit){
+	long long sum=0;
+	for(long long i=1;i<=n;i++){
+		if(h[i]>limit){
+			sum+=h[i]-limit;
+		}
+	}
+	return sum>=m;
+}
+int main(){
+	cin>>n>>m;
+	long long l=0,r=0;
+	for(long long i=1;i<=n;i++){
+		cin>>h[i];
+		r=max(r,h[i]);
+	}
+	while(l<r){
+		long long mid=(r-l+1)/2+l;
+		if(check(mid)){
+			l=mid;
+		}else{
+			r=mid-1;
+		}
+	}
+	cout<<l<<endl;
+	return 0;
+}
