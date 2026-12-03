@@ -33,7 +33,7 @@ int main(){
 }
 
 
-// 最小 m 段和（动态规划）
+
 #include<bits/stdc++.h>
 using namespace std;
 const int INF=0x3f3f3f3f;
@@ -106,6 +106,7 @@ int main(){
 
 
 // 跳石头：二分最大最小距离
+// https://www.luogu.com.cn/problem/P2678
 #include<bits/stdc++.h>
 using namespace std;
 long long L,N,M;
