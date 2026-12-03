@@ -225,3 +225,42 @@ int main(){
 	printf("%.2f",l);
 	return 0;
 }
+
+
+//P2440 木材加工（切绳子换成整数的同款题目）
+//https://www.luogu.com.cn/problem/P2440
+输入n个木材，要切成k段相同>=1cm的，输出每段的最长长度
+#include<bits/stdc++.h>
+using namespace std;
+const long long N=100005;
+long long n,k;
+long long len[N];
+bool check(long long x){
+	long long sum=0;
+	for(long long i=1;i<=n;i++){
+		sum+=len[i]/x;
+	}
+	return sum>=k;
+}
+int main(){
+	cin>>n>>k;
+	long long l=1,r=0;    
+	for(long long i=1;i<=n;i++){
+		cin>>len[i];
+		r=max(r,len[i]);
+	}
+	if(!check(1)){
+		cout<<"0"<<endl;
+		return 0;
+	}//若1cm的小段都切不出来，输出0
+	while(l<r){
+		long long mid=(r-l+1)/2+l;
+		if(check(mid)){
+			l=mid;
+		}else{
+			r=mid-1;
+		}
+	}
+	cout<<l<<endl;
+	return 0;
+}
