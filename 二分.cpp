@@ -149,6 +149,7 @@ int main(){
 
 
 //割树，n棵树排成一排，m为所需要的木材高度，输入n，m，输入每棵树高度，输出获得m的锯片的最高高度。
+（求满足条件的最大值）
 https://www.luogu.com.cn/problem/P1873
 
 #include<bits/stdc++.h>
@@ -180,5 +181,47 @@ int main(){
 		}
 	}
 	cout<<l<<endl;
+	return 0;
+}
+
+
+
+//割绳子，输入N条绳子，切割成k条绳子，输入每条绳子的长度，输出这k条绳子中最长能有多长。
+（求满足条件的最大值）
+
+https://www.luogu.com.cn/problem/P1577
+#include<bits/stdc++.h>
+using namespace std;
+const long long N=10005;
+double len[N];
+long long n,k;
+bool check(double x){
+	//判断每段长x时，段数是否大于等于k
+	long long cnt=0;
+	for(long long i=1;i<=n;i++){
+		cnt+=(long long)(len[i]/x);
+		//**`(int)(a[i]/x)`**：直接取整，就是这条绳子能切出的整数段数。
+	}
+	return cnt>=k;
+}
+int main(){
+	cin>>n>>k;
+	double l=0,r=0;
+	for(long long i=1;i<=n;i++){
+		cin>>len[i];
+		r=max(r,len[i]);
+	}
+	for(long long i=1;i<=100;i++){
+		//**浮点二分不用 `while(l<r)`**：浮点数很难相等，固定循环 100 次，区间每次减半，精度足够。
+	double mid=(l+r)/2;
+		if(check(mid)){
+			l=mid;
+		}else{
+			r=mid;
+		}
+	}
+	l=floor(l*100)/100;
+	//**`floor(l*100)/100`**：题目是「直接舍掉」不是四舍五入，先截断到 2 位再输出。
+	printf("%.2f",l);
 	return 0;
 }
