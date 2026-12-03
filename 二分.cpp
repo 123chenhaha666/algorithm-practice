@@ -1,4 +1,4 @@
-//二分查找第一个出现的数的位置
+// 二分查找：找目标值第一次出现的位置
 #include<bits/stdc++.h>
 using namespace std;
 int main(){
@@ -15,33 +15,61 @@ int main(){
 		cin>>x;
 		long long ans=-1;
 		while(l<=r){
-		long long mid=(r-l)/2+l;
-		if(x>a[mid]){
-			l=mid+1;
+			long long mid=(r-l)/2+l;
+			if(x>a[mid]){        // 目标在右半区
+				l=mid+1;
+			}
+			if(x<a[mid]){        // 目标在左半区
+				r=mid-1;
+			}
+			if(x==a[mid]){       // 找到，继续往左找第一个位置
+				ans=mid+1;
+				r=mid-1;
+			}
 		}
-		if(x<a[mid]){
-			r=mid-1;
-		}
-		if(x==a[mid]){
-			ans=mid+1;
-			r=mid-1;
-		}
-	}
 		cout<<ans<<" ";
-}
-	
+	}
 	return 0;
 }
 
 
+// 最小 m 段和（动态规划）
+#include<bits/stdc++.h>
+using namespace std;
+const int INF=0x3f3f3f3f;
+int a[105],s[105];
+int dp[105][55];
+int main(){
+    int n,m;
+    cin>>n>>m;
+    for(int i=1;i<=n;i++){
+        cin>>a[i];
+        s[i]=s[i-1]+a[i];    // 前缀和
+    }
+    for(int i=1;i<=n;i++){
+        dp[i][1]=s[i];       // 分成 1 段，就是前 i 个数的和
+    }
+    for(int j=2;j<=m;j++){
+        for(int i=j;i<=n;i++){
+            dp[i][j]=INF;
+            for(int k=j-1;k<i;k++){
+                // 前 k 个分 j-1 段，k+1~i 单独成一段
+                int temp=max(dp[k][j-1],s[i]-s[k]);
+                dp[i][j]=min(dp[i][j],temp);
+            }
+        }
+    }
+    cout<<dp[n][m]<<endl;
+    return 0;
+}
 
 
-
-//最小m子段和（二分）
+// 最小 m 段和（二分答案）
 #include<bits/stdc++.h>
 using namespace std;
 long long n,m;
 vector<long long>a(105);
+// 判断每段和不超过 limit 时，能否分成不超过 m 段
 bool check(long long limit){
 	long long cnt=1;
 	long long sum=0;
@@ -61,15 +89,15 @@ int main(){
 	long long r=0;
 	for(long long i=1;i<=n;i++){
 		cin>>a[i];
-		l=max(l,a[i]);
-		r+=a[i];
+		l=max(l,a[i]);   // 下界：最大单个元素
+		r+=a[i];         // 上界：所有元素之和
 	}
 	while(l<r){
 		long long mid=(r-l)/2+l;
 		if(check(mid)){
-			r=mid;
+			r=mid;       // 可行，尝试更小
 		}else{
-			l=mid+1;
+			l=mid+1;     // 不可行，增大
 		}
 	}
 	cout<<l<<endl;
@@ -77,23 +105,24 @@ int main(){
 }
 
 
-
+// 跳石头：二分最大最小距离
 #include<bits/stdc++.h>
 using namespace std;
 long long L,N,M;
 vector<long long>a(50005);
+// 相邻石头距离不小于 limit 时，需要搬走的石头数是否 <= M
 bool check(long long limit){
 	long long cnt=0;
 	long long last=0;
 	for(long long i=1;i<=N;i++){
 		if(a[i]-last<limit){
-			cnt++;
+			cnt++;           // 距离太小，搬走这块
 		}else{
-			last=a[i];
+			last=a[i];       // 保留，更新上一块位置
 		}
 	}
 	if(L-last<limit){
-		cnt++;
+		cnt++;               // 终点也要判断
 	}
 	return cnt<=M;
 }
@@ -105,9 +134,9 @@ int main(){
 		cin>>a[i];
 	}
 	while(l<r){
-		long long mid=(r-l+1)/2+l;
+		long long mid=(r-l+1)/2+l;   // 向上取整，求最大值
 		if(check(mid)){
-			l=mid;
+			l=mid;         // 可行，尝试更大
 		}else{
 			r=mid-1;
 		}
