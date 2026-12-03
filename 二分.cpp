@@ -264,3 +264,44 @@ int main(){
 	cout<<l<<endl;
 	return 0;
 }
+
+
+//进击的奶牛
+//n间屋子，m个牛
+//https://www.luogu.com.cn/problem/P1824
+//放牛，长度为n的数组房子，先默认第一个牛放进去，再2++，检查此房子和last的距离是否>limit，若是，则cnt++，cnt>=m牛数的时候证明房子够m个牛住；
+#include<bits/stdc++.h>
+using namespace std;
+const long long N=100005;
+long long n,m;
+long long len[N];
+bool check(long long limit){
+	long long cnt=1;
+	long long last=len[1];
+	for(long long i=2;i<=n;i++){
+	if((len[i]-last)>=limit){
+		cnt++;
+		last=len[i];
+	}
+	}
+	return cnt>=m;
+}
+int main(){
+	cin>>n>>m;
+	long long l=1;
+	for(long long i=1;i<=n;i++){
+		cin>>len[i];
+	}
+	sort(len+1,len+1+n);
+	long long r=len[n]-len[1];
+while(l<r){
+		long long mid=(r-l+1)/2+l;
+		if(check(mid)){
+			l=mid;
+		}else{
+			r=mid-1;
+		}
+	}
+	cout<<l<<endl;
+	return 0;
+}
